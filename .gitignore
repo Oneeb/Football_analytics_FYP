@@ -1,0 +1,31 @@
+# --- Large data: raw match videos (2.4 GB) ---
+data/raw/
+
+# --- Extracted frames (2.8 GB, ~13k images) ---
+data/extracted_frames/
+
+# --- Selected frames (176 MB) ---
+data/selected_frames/
+
+# --- YOLO dataset (29 MB) - keep in cloud storage / Roboflow ---
+data/yolo_dataset/
+
+# --- Roboflow export archive (27 MB) ---
+data/annotated/roboflow_exports/
+
+# --- Pretrained weights (downloadable from Ultralytics) ---
+models/pretrained/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# --- OS / editor ---
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

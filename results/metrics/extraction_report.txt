@@ -1,0 +1,32 @@
+======================================================================
+FRAME EXTRACTION REPORT
+Match: Real Madrid 2 - 3 Barcelona (2017-04-23, La Liga)
+Source: SoccerNet/SoccerNet_raw_HQ, revision videos-720p
+======================================================================
+
+Half:            first_half
+Video file:      1_720p.mkv
+Status:          ok
+Duration:        45.0 min
+Source FPS:      25.00
+Resolution:      1280x720
+Frames saved:    5625
+Extraction rate: 2.08 frames/sec of footage
+Output size:     1417.3 MB
+Output dir:      data/extracted_frames/el_clasico_2017-04-23/first_half
+----------------------------------------------------------------------
+Half:            second_half
+Video file:      2_720p.mkv
+Status:          ok
+Duration:        48.5 min
+Source FPS:      25.00
+Resolution:      1280x720
+Frames saved:    6063
+Extraction rate: 2.08 frames/sec of footage
+Output size:     1554.6 MB
+Output dir:      data/extracted_frames/el_clasico_2017-04-23/second_half
+----------------------------------------------------------------------
+
+Videos processed:  2
+Total frames:      11688
+Total output size: 2971.9 MB

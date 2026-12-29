@@ -1,0 +1,28 @@
+ANNOTATION VALIDATION REPORT
+========================================
+--- train ---
+images:          505
+annotated:       505
+negatives:       0 (no label file - expected)
+bounding boxes:  387
+problems:        0
+
+--- valid ---
+images:          144
+annotated:       144
+negatives:       0 (no label file - expected)
+bounding boxes:  101
+problems:        0
+
+--- test ---
+images:          73
+annotated:       73
+negatives:       0 (no label file - expected)
+bounding boxes:  51
+problems:        0
+
+
+========================================
+TOTAL images: 722
+TOTAL bounding boxes: 539
+RESULT: ALL CHECKS PASSED

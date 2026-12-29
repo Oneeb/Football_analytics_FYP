@@ -1,0 +1,20 @@
+FRAME INSPECTION REPORT
+========================================
+--- first_half ---
+Total JPG files: 5625
+Corrupt / unreadable: 0
+Dimensions (sample of 50): 1280x720 (50 frames)
+Blur check (100 sampled, threshold 60.0): avg sharpness 599.7, 0 likely blurry
+    lowest: frame_00940.jpg (score 89.7)
+    lowest: frame_02790.jpg (score 91.6)
+    lowest: frame_02936.jpg (score 97.3)
+Near-duplicate pairs: 3/50 checked (consecutive frames with mean diff < 8.0)
+--- second_half ---
+Total JPG files: 6063
+Corrupt / unreadable: 0
+Dimensions (sample of 50): 1280x720 (50 frames)
+Blur check (100 sampled, threshold 60.0): avg sharpness 652.7, 0 likely blurry
+    lowest: frame_02007.jpg (score 70.8)
+    lowest: frame_00500.jpg (score 80.2)
+    lowest: frame_02636.jpg (score 83.8)
+Near-duplicate pairs: 0/50 checked (consecutive frames with mean diff < 8.0)
