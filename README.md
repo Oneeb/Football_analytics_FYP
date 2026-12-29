@@ -27,6 +27,7 @@ Football_FYP/
 ├── src/
 │   ├── extraction/        # Extract frames from match videos, inspect quality
 │   ├── selection/         # Curate representative frames for annotation
+│   ├── tracking/          # Curate frames for the player-tracking workstream
 │   ├── annotation/        # Prepare & validate YOLO-format datasets
 │   ├── training/          # Fine-tune YOLOv8 on ball detection data
 │   ├── evaluation/        # Evaluate trained model on the test split
@@ -37,6 +38,7 @@ Football_FYP/
 │   └── data.yaml          # YOLO dataset configuration
 └── results/
     ├── detection_images/  # Sample contact sheets / detection previews
+    ├── tracking_images/   # Contact sheets for the player-tracking selection
     └── metrics/           # Extraction, inspection & annotation reports
 ```
 
@@ -77,14 +79,31 @@ python src/selection/select_frames.py
 python src/selection/finalize_selection.py
 ```
 
-### 3. Prepare the YOLO dataset
+### 3. Select frames for player tracking (Workstream C)
+
+Interactive Tkinter app that reviews frames one at a time and categorizes
+them by how well the players are visible (`players_clear`,
+`players_small_distant`, `players_partially_occluded`,
+`players_heavily_occluded`, `no_players_negative`, `unusable`).
+
+```bash
+python src/tracking/select_player_frames.py      # GUI (keys 1-6, s, u, e, q)
+python src/tracking/select_player_frames.py --selftest   # automated checks
+python src/tracking/finalize_player_selection.py # export copies + reports
+```
+
+Selected frames are copied to `data/selected_frames/player_tracking/<category>/`
+with a manifest, report and contact sheet in `results/tracking_images/`.
+Original extracted frames are never modified.
+
+### 4. Prepare the YOLO dataset
 
 ```bash
 python src/annotation/prepare_yolo_dataset.py
 python src/annotation/validate_annotations.py
 ```
 
-### 4. Train
+### 5. Train
 
 Locally (if you have a GPU):
 
@@ -97,7 +116,7 @@ Or in the cloud:
 - **Colab:** open `notebooks/colab_training.ipynb`
 - **Kaggle:** upload the `cloud/kaggle/` kernel
 
-### 5. Evaluate & run inference
+### 6. Evaluate & run inference
 
 ```bash
 python src/evaluation/evaluate.py
