@@ -112,9 +112,12 @@ def main():
         shutil.copy2(best, dst)
         print(f"[OK] best weights -> {dst}")
 
-    for f in ("results.png", "confusion_matrix.png", "confusion_matrix_normalized.png",
-              "PR_curve.png", "F1_curve.png", "P_curve.png", "R_curve.png",
-              "labels.jpg", "train_batch0.jpg", "val_batch0_labels.jpg", "val_batch0_pred.jpg"):
+    # newer Ultralytics versions save e.g. BoxPR_curve.svg instead of PR_curve.png
+    plots = [f"{pre}{stem}{ext}"
+             for stem in ("results", "confusion_matrix", "confusion_matrix_normalized",
+                          "PR_curve", "F1_curve", "P_curve", "R_curve")
+             for pre in ("", "Box") for ext in (".png", ".svg")]
+    for f in (*plots, "labels.jpg", "train_batch0.jpg", "val_batch0_labels.jpg", "val_batch0_pred.jpg"):
         src = run_dir / f
         if src.is_file():
             shutil.copy2(src, PLOTS_DIR / f)

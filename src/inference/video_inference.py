@@ -8,7 +8,7 @@ detects ONLY the ball class (class ID 0), and produces:
     2. A CSV of all detections:
        frame_number, timestamp (s), x1, y1, x2, y2, centre_x, centre_y, confidence
 
-Default model path: models/trained/best.pt (copy ball_best.pt there after training).
+Default model path: models/trained/ball_best.pt (copy ball_best.pt there after training).
 
 Usage:
     python src/inference/video_inference.py --video data/raw/el_clasico_2017-04-23/1_720p.mkv
@@ -25,7 +25,7 @@ from pathlib import Path
 import cv2
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_MODEL = PROJECT_ROOT / "models" / "trained" / "best.pt"
+DEFAULT_MODEL = PROJECT_ROOT / "models" / "trained" / "ball_best.pt"
 DEFAULT_VIDEO = PROJECT_ROOT / "data" / "raw" / "el_clasico_2017-04-23" / "1_720p.mkv"
 DEFAULT_OUT_DIR = PROJECT_ROOT / "results" / "detection_images" / "video_inference"
 
@@ -33,7 +33,7 @@ DEFAULT_OUT_DIR = PROJECT_ROOT / "results" / "detection_images" / "video_inferen
 def parse_args():
     p = argparse.ArgumentParser(description="Ball detection on video (YOLO, frame by frame)")
     p.add_argument("--model", default=str(DEFAULT_MODEL),
-                   help="weights path (default: models/trained/best.pt)")
+                   help="weights path (default: models/trained/ball_best.pt)")
     p.add_argument("--video", default=str(DEFAULT_VIDEO),
                    help="input video path (default: el clasico 1st half)")
     p.add_argument("--conf", type=float, default=0.25, help="confidence threshold (default: 0.25)")

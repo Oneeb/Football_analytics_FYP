@@ -103,10 +103,10 @@ def prepare(zip_path: Path):
                              line.split("[")[1].split("]")[0].split(",")]
                 break
     yaml_lines = [
-        f"path: {YOLO_DIR.as_posix()}",
-        "train: train/images",
-        "val: valid/images",
-        "test: test/images",
+        # relative to configs/data.yaml, so it works on every PC
+        "train: ../data/yolo_dataset/train/images",
+        "val: ../data/yolo_dataset/valid/images",
+        "test: ../data/yolo_dataset/test/images",
         "",
         "names:",
     ]

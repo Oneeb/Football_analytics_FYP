@@ -5,8 +5,8 @@ Runs the trained YOLO model on images (single image, folder, or glob pattern),
 detects ONLY the ball class (class ID 0), draws boxes + confidence, and
 exports detections to CSV.
 
-Default model path: models/trained/best.pt (created after Kaggle/Colab training
-finishes - copy ball_best.pt there and rename it to best.pt, or pass --model).
+Default model path: models/trained/ball_best.pt (created after Kaggle/Colab training
+finishes - copy ball_best.pt there, or pass --model).
 
 Usage:
     python src/inference/predict.py                          # defaults below
@@ -22,7 +22,7 @@ from pathlib import Path
 import cv2
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_MODEL = PROJECT_ROOT / "models" / "trained" / "best.pt"
+DEFAULT_MODEL = PROJECT_ROOT / "models" / "trained" / "ball_best.pt"
 DEFAULT_SOURCE = PROJECT_ROOT / "data" / "extracted_frames" / "el_clasico_2017-04-23" / "first_half"
 DEFAULT_SAVE_DIR = PROJECT_ROOT / "results" / "detection_images" / "predictions"
 
@@ -32,7 +32,7 @@ IMG_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 def parse_args():
     p = argparse.ArgumentParser(description="Ball detection on images (YOLO)")
     p.add_argument("--model", default=str(DEFAULT_MODEL),
-                   help="weights path (default: models/trained/best.pt)")
+                   help="weights path (default: models/trained/ball_best.pt)")
     p.add_argument("--source", default=str(DEFAULT_SOURCE),
                    help="image file / folder / glob (default: extracted first half)")
     p.add_argument("--conf", type=float, default=0.25, help="confidence threshold (default: 0.25)")

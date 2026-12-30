@@ -1,7 +1,6 @@
-path: D:/Football_FYP/data/yolo_dataset
-train: train/images
-val: valid/images
-test: test/images
+train: ../data/yolo_dataset/train/images
+val: ../data/yolo_dataset/valid/images
+test: ../data/yolo_dataset/test/images
 
 names:
   0: 'ball'

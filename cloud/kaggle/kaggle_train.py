@@ -38,7 +38,7 @@ print('GPU:', torch.cuda.get_device_name(0))
 from ultralytics import YOLO
 model = YOLO('yolov8n.pt')
 results = model.train(
-    data='/content/data.yaml',
+    data='/kaggle/working/data.yaml',
     epochs=100,
     imgsz=1280,
     batch=16,
@@ -58,7 +58,7 @@ print('run dir:', run)
 # copy everything to /kaggle/working so it becomes kernel output
 best = run / 'weights' / 'best.pt'
 shutil.copy2(best, '/kaggle/working/ball_best.pt')
-for f in run.glob('*.png'):
+for f in [*run.glob('*.png'), *run.glob('*.svg')]:
     shutil.copy2(f, '/kaggle/working/' + f.name)
 m = results.results_dict
 print('--- FINAL METRICS ---')

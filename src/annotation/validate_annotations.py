@@ -113,6 +113,10 @@ def main():
         print("\n".join(lines))
         report_lines.extend(lines + [""])
 
+    if total_images == 0:
+        sys.exit("\n[ERROR] No dataset images found - nothing was validated "
+                 "(existing report left unchanged)")
+
     summary = [
         "",
         "=" * 40,

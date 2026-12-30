@@ -63,7 +63,7 @@ Football_FYP/
 ### Prerequisites
 
 ```bash
-pip install ultralytics opencv-python
+pip install -r requirements.txt
 ```
 
 ### 1. Extract frames from a match video
@@ -99,7 +99,7 @@ Original extracted frames are never modified.
 ### 4. Prepare the YOLO dataset
 
 ```bash
-python src/annotation/prepare_yolo_dataset.py
+python src/annotation/prepare_yolo_dataset.py path/to/roboflow_export.zip
 python src/annotation/validate_annotations.py
 ```
 
