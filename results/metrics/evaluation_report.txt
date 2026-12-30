@@ -1,0 +1,24 @@
+Ball Detection - Evaluation Report
+=============================================
+date:        2026-12-30 00:51
+model:       models\trained\ball_best.pt
+dataset:     D:\Football_FYP\configs\data.yaml
+split:       test   imgsz: 1280   device: cpu
+
+Metrics (single class: ball):
+  Precision : 0.9742
+  Recall    : 0.7415
+  mAP50     : 0.8018
+  mAP50-95  : 0.4025
+
+Raw results_dict:
+{
+  "metrics/precision(B)": 0.974234,
+  "metrics/recall(B)": 0.741479,
+  "metrics/mAP50(B)": 0.801833,
+  "metrics/mAP50-95(B)": 0.402513,
+  "fitness": 0.402513
+}
+
+Plots:
+  (no plots saved)
