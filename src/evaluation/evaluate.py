@@ -6,12 +6,12 @@ Evaluates the trained YOLO model on the dataset's test split and reports:
     + saves confusion matrix and precision-recall curve plots
     + writes a text report to results/metrics/evaluation_report.txt
 
-Default model path: models/trained/best.pt (created after training).
+Default model path: models/trained/ball_best.pt (created after training).
 
 Usage:
     python src/evaluation/evaluate.py                        # test split
     python src/evaluation/evaluate.py --split valid
-    python src/evaluation/evaluate.py --model models/trained/best.pt --device 0
+    python src/evaluation/evaluate.py --model models/trained/ball_best.pt --device 0
 """
 
 import argparse
@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_MODEL = PROJECT_ROOT / "models" / "trained" / "best.pt"
+DEFAULT_MODEL = PROJECT_ROOT / "models" / "trained" / "ball_best.pt"
 DEFAULT_DATA = PROJECT_ROOT / "configs" / "data.yaml"
 PLOTS_DIR = PROJECT_ROOT / "results" / "training_plots"
 METRICS_DIR = PROJECT_ROOT / "results" / "metrics"
@@ -32,7 +32,7 @@ CONF_MATRIX_DIR = PROJECT_ROOT / "results" / "confusion_matrix"
 def parse_args():
     p = argparse.ArgumentParser(description="Evaluate YOLO ball detector on test split")
     p.add_argument("--model", default=str(DEFAULT_MODEL),
-                   help="weights path (default: models/trained/best.pt)")
+                   help="weights path (default: models/trained/ball_best.pt)")
     p.add_argument("--data", default=str(DEFAULT_DATA), help="dataset yaml (default: configs/data.yaml)")
     p.add_argument("--split", default="test", choices=["test", "valid", "val"],
                    help="dataset split to evaluate (default: test)")
@@ -58,7 +58,8 @@ def main():
     if not data_path.is_file():
         sys.exit(f"[ERROR] Dataset yaml not found: {data_path}")
 
-    split = "valid" if args.split == "val" else args.split
+    # data.yaml calls this split "val" (its folder is named valid/)
+    split = "val" if args.split == "valid" else args.split
 
     for d in (PLOTS_DIR, METRICS_DIR, CONF_MATRIX_DIR):
         d.mkdir(parents=True, exist_ok=True)
@@ -78,6 +79,8 @@ def main():
         split=split,
         imgsz=args.imgsz,
         device=args.device,
+        project=str(PROJECT_ROOT / "results" / "evaluation_runs"),
+        name=split,
         plots=True,       # confusion matrix + PR curve PNGs in the val run dir
         verbose=True,
     )
@@ -99,13 +102,15 @@ def main():
     save_dir = Path(metrics.save_dir) if getattr(metrics, "save_dir", None) else None
     copied = []
     if save_dir and save_dir.is_dir():
-        for f in ("confusion_matrix_normalized.png", "confusion_matrix.png",
-                  "PR_curve.png", "F1_curve.png", "P_curve.png", "R_curve.png"):
-            src = save_dir / f
-            if src.is_file():
-                dst = (CONF_MATRIX_DIR if "confusion" in f else PLOTS_DIR) / f
-                shutil.copy2(src, dst)
-                copied.append(str(dst))
+        # newer Ultralytics versions save e.g. BoxPR_curve.svg instead of PR_curve.png
+        for stem in ("confusion_matrix_normalized", "confusion_matrix",
+                     "PR_curve", "F1_curve", "P_curve", "R_curve"):
+            for f in (f"{pre}{stem}{ext}" for pre in ("", "Box") for ext in (".png", ".svg")):
+                src = save_dir / f
+                if src.is_file():
+                    dst = (CONF_MATRIX_DIR if "confusion" in f else PLOTS_DIR) / f
+                    shutil.copy2(src, dst)
+                    copied.append(str(dst))
 
     # ---- text report ----
     report = [

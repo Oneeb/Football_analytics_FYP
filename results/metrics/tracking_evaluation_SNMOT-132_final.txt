@@ -1,0 +1,24 @@
+PLAYER TRACKING EVALUATION
+==================================================
+Ground truth:     data/raw/SNMOT-132/gt/gt.txt
+Predictions:      results/player_tracking/final/SNMOT-132_player_tracks.csv
+Detected classes: goalkeeper, player, referee
+Frames scored:    750 (labelled frames 1-750)
+Match overlap:    IoU >= 0.5
+
+MOTA:             86.7%
+IDF1:             67.2%
+ID switches:      33
+
+Track continuity
+  Fragmentations: 190
+  Mostly tracked: 21 of 24 players
+  Mostly lost:    0 of 24 players
+  Mean coverage:  90.6% of each player's frames
+
+Details
+  Labelled boxes: 10667 (24 players)
+  Tracked boxes:  10378 (51 IDs)
+  Missed boxes:   838
+  False boxes:    549
+  Mean overlap:   0.79 IoU for matched boxes

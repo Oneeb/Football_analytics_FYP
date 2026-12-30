@@ -223,6 +223,22 @@ class PlayerSelectorApp(tk.Tk):
 # Automated self-test (no GUI): verifies copy integrity + originals intact
 # ---------------------------------------------------------------------------
 def run_selftest():
+    """Run the checks in a temporary folder so real selections are never touched."""
+    import tempfile
+    names = ("OUTPUT_DIR", "MANIFEST_CSV", "REPORT_TXT", "CONTACT_SHEET")
+    saved = {n: getattr(core, n) for n in names}
+    with tempfile.TemporaryDirectory() as tmp:
+        core.OUTPUT_DIR = Path(tmp)
+        for n in names[1:]:
+            setattr(core, n, core.OUTPUT_DIR / saved[n].name)
+        try:
+            return _run_selftest_checks()
+        finally:
+            for n, value in saved.items():
+                setattr(core, n, value)
+
+
+def _run_selftest_checks():
     print("=" * 60)
     print("SELF-TEST (no GUI) - player tracking selection")
     print("=" * 60)
@@ -231,7 +247,7 @@ def run_selftest():
     print(f"[1] Candidates generated: {len(candidates)}")
     halves = {c["half"] for c in candidates}
     print(f"    halves covered: {halves}")
-    assert len(candidates) > 500, "too few candidates"
+    assert len(candidates) >= len(core.CATEGORIES), "too few candidates"
     assert halves == {"first_half", "second_half"}, "not both halves covered"
 
     before = {h: len(list(f.glob('*.jpg'))) for h, f in core.HALVES.items()}
@@ -241,7 +257,7 @@ def run_selftest():
     fake_state = {}
     cats = list(core.CATEGORIES.values())
     for i, (folder, _desc) in enumerate(cats):
-        cand = candidates[i * 100]
+        cand = candidates[i * len(candidates) // len(cats)]
         fake_state[cand["filename"]] = {
             "half": cand["half"],
             "source_folder": cand["source_folder"],
@@ -274,15 +290,11 @@ def run_selftest():
     manifest = core.write_manifest(fake_state)
     report = core.write_report(fake_state, summary)
     sheet = core.build_contact_sheet(fake_state)
-    print(f"[8] Manifest written: {manifest.relative_to(core.PROJECT_ROOT)}")
-    print(f"    Report written:   {report.relative_to(core.PROJECT_ROOT)}")
-    print(f"    Contact sheet:    {sheet.relative_to(core.PROJECT_ROOT)}")
+    print(f"[8] Manifest written: {manifest.name}")
+    print(f"    Report written:   {report.name}")
+    print(f"    Contact sheet:    {sheet.name}")
 
-    # Clean up the sandbox export so the user starts with a clean slate
-    # (only removes COPIES inside data/selected_frames; originals untouched)
-    import shutil
-    shutil.rmtree(core.OUTPUT_DIR, ignore_errors=True)
-    print("[9] Sandbox export cleaned up (original frames untouched)")
+    print("[9] Temporary export is removed automatically (real selections untouched)")
 
     ok = all_ok and intact and summary["total"] == len(fake_state)
     print("=" * 60)

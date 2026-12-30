@@ -55,7 +55,7 @@ print('run dir:', run)
 
 # /kaggle/working contents become the notebook output (downloadable via API)
 shutil.copy2(run / 'weights' / 'best.pt', '/kaggle/working/ball_best.pt')
-for f in run.glob('*.png'):
+for f in [*run.glob('*.png'), *run.glob('*.svg')]:
     shutil.copy2(f, '/kaggle/working/' + f.name)
 
 print('--- FINAL METRICS ---')

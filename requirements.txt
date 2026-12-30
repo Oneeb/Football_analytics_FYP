@@ -1,0 +1,7 @@
+# Tested with Python 3.14.4, ultralytics 8.4.265, torch 2.16.0 (CPU), opencv 5.1.0
+ultralytics
+torch
+torchvision
+opencv-python
+numpy
+Pillow

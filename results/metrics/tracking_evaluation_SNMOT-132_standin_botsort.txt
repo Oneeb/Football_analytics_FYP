@@ -1,0 +1,24 @@
+PLAYER TRACKING EVALUATION
+==================================================
+Ground truth:     data/raw/SNMOT-132/gt/gt.txt
+Predictions:      results/player_tracking/botsort_tuned/SNMOT-132_player_tracks.csv
+Detected classes: person  (standard model, not the player model)
+Frames scored:    750 (labelled frames 1-750)
+Match overlap:    IoU >= 0.5
+
+MOTA:             78.7%
+IDF1:             62.5%
+ID switches:      38
+
+Track continuity
+  Fragmentations: 279
+  Mostly tracked: 18 of 24 players
+  Mostly lost:    0 of 24 players
+  Mean coverage:  84.4% of each player's frames
+
+Details
+  Labelled boxes: 10667 (24 players)
+  Tracked boxes:  9785 (46 IDs)
+  Missed boxes:   1556
+  False boxes:    674
+  Mean overlap:   0.79 IoU for matched boxes
