@@ -1,0 +1,22 @@
+{
+  "clip": "SNMOT-132",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "position_m": [
+    -0.033,
+    48.288,
+    8.74
+  ],
+  "first_view": {
+    "pan": 0.01212,
+    "tilt": 0.16518,
+    "roll": -0.00102,
+    "log_focal_px": 8.03683
+  },
+  "pitch_length_m": 105.0,
+  "pitch_width_m": 68.0,
+  "lens_bend": 0.0206,
+  "note": "Solved once from the pitch markings of 50 frames of this clip, assuming a standard 105 x 68 m pitch. A new clip needs its own file."
+}
